@@ -1,0 +1,4 @@
+Taiso V19
+Pantalla 8: fondo animado background_08.mp4 en loop; botón ホームへ en esquina inferior izquierda.
+Resto de pantallas y funciones conservadas de V18.
+Abrir index.html con Live Server.

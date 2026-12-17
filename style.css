@@ -1,0 +1,112 @@
+@font-face{font-family:Gen;src:local("Gen Interface JP"),url("assets/GenInterfaceJP-Regular.ttf")}*{box-sizing:border-box}body{margin:0;background:#263c34;display:grid;place-items:center;height:100dvh;font-family:Gen,"Noto Sans JP",sans-serif}#stage{position:relative;width:min(100vw,69.84925dvh);aspect-ratio:834/1194;container-type:inline-size;overflow:hidden;background:#e3f5ee}.screen{position:absolute;inset:0;background-size:100% 100%;text-align:center;color:#347c60}.screen[hidden]{display:none}.screen[data-n="1"]{background-image:url("assets/01_welcome.png")}.screen[data-n="2"]{background-image:url("assets/02_character.png")}.screen[data-n="3"]{background-image:url("assets/03_exercise.png")}.screen[data-n="4"]{background-image:url("assets/04_ready.png")}.screen[data-n="5"]{background-image:url("assets/05_detection.png")}.screen[data-n="6"]{background-image:url("assets/06_exercise.png")}.screen[data-n="7"]{background-image:url("assets/07_completed.png")}.screen[data-n="8"]{background-image:url("assets/08_reward.png")}button{font:inherit;font-weight:bold;font-size:4.4cqw;border:0;border-radius:5cqw;background:#479b77;color:white;padding:2.5cqw 6cqw;cursor:pointer}button:disabled{opacity:.55;cursor:default}button:focus-visible{outline:3px solid #e6a52e}.bottom{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);white-space:nowrap}.orange{background:#f3a047}.logo{position:absolute;left:10%;top:31%;width:80%}.avatarSlot{position:absolute;left:0;width:100%;top:25%;height:60%;overflow:hidden}.avatarSlot canvas{position:absolute;width:165%;height:auto;left:50%;top:50%;transform:translate(-50%,-50%)}#slot2{top:27%;height:49%}#choices{position:absolute;top:18%;left:10%;right:10%;display:flex;justify-content:center;gap:2cqw;z-index:2}.choice{padding:1cqw;background:#fff;color:#347c60;font-size:2.8cqw;border:2px solid transparent;min-width:0;border-radius:2cqw}.choice img{display:block;width:12cqw;height:12cqw;object-fit:contain;margin:auto}.choice[aria-pressed=true]{border-color:#347c60;background:#d8f1e5}.exerciseCard{position:absolute;top:27%;left:12%;width:36%;height:52%;background:#fff8e9;color:#e7a04b;border-radius:1cqw;padding:2cqw}.exerciseCard span{display:block;font-size:16cqw}.second{left:52%}.readyIcon{position:absolute;top:42%;left:30%;width:40%;aspect-ratio:1;background:#ffd14c;border-radius:50%;display:grid;place-content:center;font-size:8cqw;color:white;font-weight:bold}.progress{position:absolute;bottom:15%;left:14%;width:72%;height:3.5%;background:#fff6dc}.progress div{height:100%;background:#479b77;width:0}#detectmsg{position:absolute;bottom:6%;left:5%;width:90%;font-size:3cqw;color:#744622}#retry{position:absolute;bottom:12%;left:35%;z-index:3}.smallBottom{position:absolute;bottom:1%;right:3%;font-size:3cqw;padding:1.5cqw 3cqw}#feedback{position:absolute;top:8%;left:6%;width:60%;text-align:left;font-size:6cqw;color:#ba444c;font-weight:bold;transform:rotate(-7deg)}#ring{position:absolute;top:5%;right:6%;width:20%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#479b77 var(--progress,360deg),#b9dfcf 0);display:grid;place-items:center}#timer{background:#e3f5ee;border-radius:50%;width:78%;aspect-ratio:1;display:grid;place-items:center;font-size:4cqw;font-weight:bold}#slot6{top:22%;height:65%}#steps{position:absolute;bottom:7%;width:100%;font-size:6cqw;font-weight:bold;color:#225d48}#result{position:absolute;top:58%;width:100%;font-size:12cqw;font-weight:bold;color:#b94438}.question{position:absolute;top:75%;width:100%;font-size:4cqw;color:#6b542c}.actions{position:absolute;bottom:8%;width:100%;display:flex;justify-content:center;gap:3cqw}.actions button:last-child{background:#fff;color:#479b77}
+.avatarSlot{overflow:visible}.avatarSlot canvas{width:100%;height:100%;object-fit:contain;transform:none;left:0;top:0}#slot2{top:20%;height:65%;left:0;width:100%}#slot5{top:22%;height:59%}#slot6{top:20%;height:65%}#choices{top:25%;left:72%;right:4%;flex-direction:column;gap:1cqw;align-items:center}.choice{background:transparent!important;border:0!important;padding:0;border-radius:0}.choice img{width:19cqw;height:16cqw;object-fit:contain}.choice[aria-pressed=true]{display:none}.exerciseCarousel{position:absolute;top:25%;left:12%;right:8%;height:53%;display:flex;gap:4cqw;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}.exerciseCarousel .exerciseCard{position:relative;inset:auto;flex:0 0 68%;height:100%;width:auto;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw}.exerciseCard img{height:65%;max-width:90%;object-fit:contain}.readyIcon{overflow:hidden;background:#fff9ed;display:block;top:44%;}.readyIcon #fill{position:absolute;bottom:0;width:100%;height:0;background:#ffd14c;transition:height .35s ease}.readyIcon img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;filter:brightness(0) invert(1)}.loadingmsg{position:absolute;top:77%;width:100%;font-size:3cqw}.demo{position:absolute;bottom:1%;left:3%;font-size:3cqw;padding:1.5cqw 3cqw}#detectmsg{bottom:6%;font-size:3cqw}.progress{bottom:13%}
+/* V10: welcome and character selection only */
+.screen[data-n="1"] .logo{left:50%;width:140%;top:31%;height:auto;transform:translateX(-50%);pointer-events:none;}
+#begin{background:#47A077;bottom:11%;width:38%;height:10.5%;padding:0;animation:startGlow 2s ease-in-out infinite}
+@keyframes startGlow{0%,100%{box-shadow:0 0 2cqw .5cqw rgba(244,169,55,.2)}50%{box-shadow:0 0 4cqw 1.2cqw rgba(244,169,55,.95)}}
+.animatedBackground{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+#slot2{top:19%;height:67%;left:0;width:100%}
+#choices{top:27%;left:3%;right:auto;width:23%;gap:2cqw;align-items:center}
+#choices .choice{display:block;border:2px solid transparent!important;border-radius:2cqw;padding:1cqw}
+#choices .choice[aria-pressed=true]{border-color:#47A077!important;background:rgba(255,255,255,.65)!important}
+#choices .choice img{width:17cqw;height:16cqw}
+#choose{bottom:3.2%;width:30%;height:10.5%;padding:0;background:#f3a047}
+@media(prefers-reduced-motion:reduce){#begin{animation:none}}
+
+/* V11: exercise cards, matching the Figma layout */
+.screen[data-n="3"] .exerciseCarousel{
+  top:28%;
+  left:10%;
+  right:5.7%;
+  height:55%;
+  gap:5cqw;
+  scrollbar-width:none;
+  touch-action:pan-x;
+  overscroll-behavior-x:contain;
+  cursor:grab;
+  user-select:none;
+  align-items:stretch;
+  padding-right:0;
+  scroll-padding:0;
+}
+.exerciseCarousel::-webkit-scrollbar{display:none}
+.screen[data-n="3"] .exerciseCard{
+  flex:0 0 auto;
+  width:auto;
+  height:100%;
+  aspect-ratio:424/717;
+  padding:0;
+  border-radius:0;
+  overflow:hidden;
+  background:#fcf6ef;
+  display:block;
+  scroll-snap-align:start;
+  cursor:pointer;
+}
+.screen[data-n="3"] .exerciseCard img{
+  width:100%;
+  height:100%;
+  max-width:none;
+  object-fit:contain;
+  display:block;
+  pointer-events:none;
+}
+.exerciseCarousel.dragging{scroll-snap-type:none;cursor:grabbing;}
+#back{
+  bottom:5%;
+  width:36%;
+  height:8%;
+  font-size:4.5cqw;
+  padding:0;
+  border-radius:4cqw;
+  background:#347C60;
+}
+#exerciseNotice{position:absolute;bottom:9%;left:12%;width:76%;margin:0;background:#fff8e9;color:#347c60;padding:1cqw;font-size:3.5cqw;border-radius:2cqw;pointer-events:none;}
+
+/* V13 — Detection screen based on the supplied Figma artwork */
+.screen[data-n="5"]{background-image:url("assets/05_detection_v2.webp");}
+.screen[data-n="5"] #slot5{top:20%;height:59%;left:0;width:100%;pointer-events:none;}
+.screen[data-n="5"] .progress{left:14%;width:72%;bottom:14.1%;height:3.2%;background:#fff8ec;overflow:hidden;border-radius:0;}
+.screen[data-n="5"] .progress #bar{height:100%;width:0%;background:#479b77;transition:none;}
+.screen[data-n="5"] #detectmsg{bottom:8%;font-size:2.8cqw;color:#744622;display:none;}
+.screen[data-n="5"] #demo,.screen[data-n="5"] #cancel{opacity:.65;font-size:2.2cqw;padding:1cqw 2cqw;bottom:1%;}
+.screen[data-n="5"] #retry{bottom:6%;left:50%;transform:translateX(-50%);}
+
+/* V14: Figma-aligned exercise screen */
+.screen[data-n="6"] #slot6{top:15%;left:4%;width:75%;height:69%;z-index:1;pointer-events:none}
+.screen[data-n="6"] #feedback{top:7%;left:7%;width:54%;font-size:5.7cqw;line-height:1.16;color:#BA4D52;z-index:5;min-height:11%;opacity:0;pointer-events:none;transform:rotate(-9deg) scale(.72);}
+.screen[data-n="6"] #feedback.spark{animation:sparkMessage 1.35s ease-out both}
+.screen[data-n="6"] #feedback.spark::after{content:'✦ ✧ ✦';display:block;font-size:4.3cqw;color:#F6B443;letter-spacing:1.6cqw;animation:sparkle .65s ease-out both}
+@keyframes sparkMessage{0%{opacity:0;transform:rotate(-9deg) scale(.6) translateY(15%)}20%,70%{opacity:1;transform:rotate(-9deg) scale(1.06)}100%{opacity:0;transform:rotate(-9deg) scale(1) translateY(-12%)}}
+@keyframes sparkle{from{opacity:0;transform:scale(.3) rotate(-15deg)}50%{opacity:1;transform:scale(1.15) rotate(7deg)}to{opacity:.65;transform:scale(1)}}
+.screen[data-n="6"] #ring{top:5.5%;right:6%;width:22%;z-index:4;background:conic-gradient(var(--ring-color,#479b77) var(--progress,360deg),#c4e0d6 0);box-shadow:0 0 0 .6cqw rgba(255,255,255,.5)}
+.screen[data-n="6"] #timer{background:#e3f5ee;color:#263c34;font-size:4.3cqw;font-variant-numeric:tabular-nums}
+.screen[data-n="6"] .guidePanel{position:absolute;right:5%;bottom:14%;width:28%;height:31%;background:#fff8ef;border:.5cqw solid #fff9f2;border-radius:1.6cqw;overflow:hidden;z-index:3;box-shadow:0 1cqw 2cqw rgba(31,90,67,.15)}
+.screen[data-n="6"] #exerciseGuide{display:block;width:100%;height:100%;object-fit:contain;background:#fff8ef}
+.screen[data-n="6"] #steps{bottom:10%;left:5%;width:45%;font-size:4.2cqw;text-align:left;color:#347c60;z-index:2}
+.screen[data-n="6"] #quit{left:5%;right:auto;bottom:3%;font-size:3.7cqw;background:#347C60;border-radius:4cqw;padding:1.6cqw 5cqw;z-index:5}
+
+/* V15: pantalla 7 - fondo animado, controles originales encima */
+.screen[data-n="7"]{background-image:none;background-color:#e3f5ee;}
+.screen[data-n="7"]>.animatedBackground{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;}
+.screen[data-n="7"]>#result,.screen[data-n="7"]>.question,.screen[data-n="7"]>.actions{z-index:2;}
+.screen[data-n="7"]>#result,.screen[data-n="7"]>.question,.screen[data-n="7"]>.actions{position:absolute;}
+
+/* V16: remove the overlaid step count on the completion video.
+   Keep the internal step counter intact for exercise logic. */
+.screen[data-n="7"] #result{display:none!important;}
+
+/* V16: larger, lower tracking avatar on exercise screen (requested values). */
+.screen[data-n="6"] #slot6{
+  top:19%;
+  left:0%;
+  width:85%;
+  height:75%;
+  z-index:1;
+  pointer-events:none;
+}
+
+/* V19: final reward screen with animated background and unobstructed home button */
+.screen[data-n="8"]{background-image:none;background-color:#e7f8f0;}
+.screen[data-n="8"]>.animatedBackground{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;}
+.screen[data-n="8"] #home{position:absolute;left:4%;bottom:2.5%;transform:none;z-index:2;width:auto;min-width:25%;height:6.5%;padding:0 3cqw;border-radius:3cqw;background:#347C60;color:#fff;font-size:3.6cqw;white-space:nowrap;}
